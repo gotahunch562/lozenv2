@@ -33,7 +33,6 @@ jsonLd:
     - Verification Burden
     - Legal Profession
     - Performance & Career
-  definedTerm: {}
   about: []
   mentions: []
 ---
