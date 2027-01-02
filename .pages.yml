@@ -1,0 +1,278 @@
+# Pages CMS configuration for gotahunch562/lozenv2
+# Website: https://www.lozenadvisory.com
+# This file configures the editor only; it does not change Astro or Vercel.
+
+settings:
+  content:
+    merge: true
+
+# Both Blog and News already refer to images under /blog/.
+media:
+  - name: article_images
+    label: Article images
+    input: public/blog
+    output: /blog
+    extensions: [avif, webp, png, jpg, jpeg, svg, gif]
+    rename: safe
+
+content:
+  - name: blog
+    label: Blog
+    type: collection
+    path: src/content/blog
+    format: yaml-frontmatter
+    filename:
+      template: "{fields.slug}.md"
+      field: create
+    operations:
+      rename: false
+      delete: false
+    view:
+      primary: title
+      fields: [title, pubDate, category, draft]
+      sort: [pubDate, dateModified, title]
+      search: [title, seoTitle, slug, description, category, tag]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Article title
+        type: string
+        required: true
+      - name: slug
+        label: URL slug
+        type: string
+        required: true
+        description: "Enter a unique lowercase, hyphen-separated slug for new articles. Do not change an existing slug: it controls the published URL and related article links."
+        pattern:
+          regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          message: "Use lowercase letters, numbers and single hyphens only."
+      - name: seoTitle
+        label: SEO title
+        type: string
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: metaDescription
+        label: Meta description
+        type: text
+      - name: category
+        label: Category
+        type: string
+        description: "Use an existing editorial category or enter a new one. Category text controls blog filtering."
+      - name: tag
+        label: Tag
+        type: string
+        description: "Optional fallback classification used when category is absent."
+      - name: image
+        label: Article image
+        type: image
+        options:
+          media: article_images
+      - name: imageAlt
+        label: Image alt text
+        type: string
+      - name: pubDate
+        label: Publication date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: dateModified
+        label: Last modified date
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: featured
+        label: Featured article
+        type: boolean
+        default: false
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+        description: "Keep enabled while editing. Turn off only when the article is ready to publish."
+      - name: lead
+        label: Article lead
+        type: text
+        required: true
+      - name: body
+        label: Article body
+        type: rich-text
+        options:
+          format: markdown
+          media: article_images
+          rename: safe
+          switcher: true
+      - name: relatedSlugs
+        label: Related article slugs
+        type: string
+        list: true
+        description: "Enter the URL slug of each related blog article, not the full URL or filename."
+      - name: emoji
+        label: Emoji
+        type: string
+      - name: readTime
+        label: Reading time
+        type: string
+      - name: jsonLd
+        label: JSON-LD structured data
+        type: object
+        collapsible:
+          collapsed: true
+        description: "Optional article metadata. Leave empty unless structured data is needed."
+        fields:
+          - name: type
+            label: Article schema type
+            type: select
+            options:
+              values: [Article, TechArticle]
+          - name: keywords
+            label: Keywords
+            type: string
+            list: true
+          - name: definedTerm
+            label: Defined term
+            type: object
+            collapsible: true
+            fields:
+              - name: name
+                label: Term name
+                type: string
+                required: true
+              - name: description
+                label: Definition
+                type: text
+                required: true
+              - name: alternateName
+                label: Alternate name
+                type: string
+              - name: url
+                label: Term URL
+                type: string
+          - name: about
+            label: About entities
+            type: object
+            list: true
+            fields:
+              - name: type
+                label: Entity type
+                type: select
+                options:
+                  values: [DefinedTerm, Organization, Person, Thing]
+              - name: name
+                label: Entity name
+                type: string
+                required: true
+              - name: url
+                label: Entity URL
+                type: string
+                required: true
+              - name: description
+                label: Entity description
+                type: text
+              - name: alternateName
+                label: Alternate name
+                type: string
+          - name: mentions
+            label: Mentioned entities
+            type: object
+            list: true
+            fields:
+              - name: type
+                label: Entity type
+                type: select
+                options:
+                  values: [DefinedTerm, Organization, Person, Thing]
+              - name: name
+                label: Entity name
+                type: string
+                required: true
+              - name: url
+                label: Entity URL
+                type: string
+              - name: description
+                label: Entity description
+                type: text
+              - name: alternateName
+                label: Alternate name
+                type: string
+
+  - name: news
+    label: News & Press
+    type: collection
+    path: src/content/news
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    operations:
+      rename: false
+      delete: false
+    view:
+      primary: title
+      fields: [title, pubDate, category, draft]
+      sort: [pubDate, dateModified, title]
+      search: [title, description, category, releaseLabel]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Release title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: metaDescription
+        label: Meta description
+        type: text
+      - name: pubDate
+        label: Publication date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: dateModified
+        label: Last modified date
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: category
+        label: Category
+        type: string
+        default: Press Release
+      - name: releaseLabel
+        label: Release label
+        type: string
+        default: For Immediate Release
+      - name: image
+        label: Release image
+        type: image
+        options:
+          media: article_images
+      - name: imageAlt
+        label: Image alt text
+        type: string
+      - name: imageCaption
+        label: Image caption and credit
+        type: text
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+        description: "Turn off only when the release is ready to publish."
+      - name: body
+        label: Release body
+        type: rich-text
+        options:
+          format: markdown
+          media: article_images
+          rename: safe
+          switcher: true
