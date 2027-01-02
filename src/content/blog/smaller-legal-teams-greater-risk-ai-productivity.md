@@ -1,32 +1,41 @@
 ---
-title: 'Smaller Legal Teams, Greater Risk: The Hidden Cost of AI Productivity'
-seoTitle: 'Smaller Legal Teams, Greater Risk: The Hidden Cost of AI Productivity'
+title: "Smaller Legal Teams, Greater Risk: The Hidden Cost of AI Productivity"
 slug: smaller-legal-teams-greater-risk-ai-productivity
-description: Explore how AI productivity gains, shrinking legal teams and the Power User Trap℠ may increase
-  verification burdens and undermine legal risk management.
-metaDescription: Explore how AI productivity gains, shrinking legal teams and the Power User Trap℠ may
-  increase verification burdens and undermine legal risk management.
+seoTitle: "Smaller Legal Teams, Greater Risk: The Hidden Cost of AI Productivity"
+description: >-
+  Explore how AI productivity gains, shrinking legal teams and the Power User
+  Trap℠ may increase verification burdens and undermine legal risk management.
+metaDescription: >-
+  Explore how AI productivity gains, shrinking legal teams and the Power User
+  Trap℠ may increase verification burdens and undermine legal risk management.
 category: AI Governance & Workforce Risk
-image: /blog/empty-chairs-endless-legal-files.avif
-imageAlt: Attorney reviewing AI-generated legal documents amid shrinking legal teams and increasing verification
-  responsibilities.
+image: /blog/empty-chairs-endless-legal-files.jpg
+imageAlt: >-
+  Attorney reviewing AI-generated legal documents amid shrinking legal teams and
+  increasing verification responsibilities.
 pubDate: 2027-01-02
 dateModified: 2027-01-02
 featured: true
 draft: false
-lead: AI enables fewer legal professionals to perform more work, but every output still needs a person
-  to verify it. As review teams shrink and AI-generated work multiplies, that responsibility shifts to
-  key talent whose burden the organization does not see. I call this the Power User Trap℠.
+lead: >-
+  AI enables fewer legal professionals to perform more work, but every output
+  still needs a person to verify it. As review teams shrink and AI-generated
+  work multiplies, that responsibility shifts to key talent whose burden the
+  organization does not see. I call this the Power User Trap℠.
+relatedSlugs: []
 jsonLd:
   type: Article
   keywords:
-  - Power User Trap
-  - AI Workforce Risk
-  - Human Oversight
-  - Legal Risk
-  - Verification Burden
-  - Legal Profession
-  - Performance & Career
+    - Power User Trap
+    - AI Workforce Risk
+    - Human Oversight
+    - Legal Risk
+    - Verification Burden
+    - Legal Profession
+    - Performance & Career
+  definedTerm: {}
+  about: []
+  mentions: []
 ---
 I attended a presentation on The 8th Annual General Counsel Report, and three observations caught my attention. Chief legal officers are growing more comfortable with artificial intelligence. They look to outside counsel for guidance on managing risk. And document review teams are becoming smaller, while the remaining review attorneys take on more work.
 
